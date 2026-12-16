@@ -21,7 +21,7 @@ GitHub search matches names and descriptions only, so ports with other wording, 
 3. One port in a neighbouring field, treewas-rs, says openly that an AI model wrote it and that it was tested against the original in R.
 4. So we must not claim to be the first to port a statistical-genetics tool with AI, nor the first to show identical results for one.
 5. **treewas-rs already has several parts of our design, for one tool:** a mode that repeats the original's errors, a mode that corrects them, a numbered list of 13 errors with patches for the original, R's random numbers rebuilt bit for bit, and a correction offered to the authors of one original. None of these parts alone is new in our paper.
-6. What we did not find anywhere: one method applied to a whole set of such tools, and hidden tests by a second model that has not seen the port's own tests. This is where our claim should rest (a proposal for issue 103).
+6. What we did not find anywhere: identical output shown for a whole set of such tools, and hidden tests by a second model that has not seen the port's own tests. popmix applies one method to eight originals, within tolerances; see [competing-tools.md](../competing-tools.md).
 
 ## The ports
 
@@ -36,7 +36,7 @@ GitHub search matches names and descriptions only, so ports with other wording, 
 | [rust-fastqtl](https://github.com/huangnengCSU/rust-fastqtl) | FastQTL | 20 February 2026 | No comparison; its known differences "have **not** been benchmarked" | Yes: "Reimplemented by: GPT-5.3-codex and Claude-sonnet-4.6" |
 
 Other finds, seen only as a search entry: `leohscl/ldsc-rust` (July 2025), `wjwei-handsome/ldscrs` (November 2024), `rlucas585/plink_rust` (February 2026), the crate `gsem-ldsc`.
-For GCTA-COJO, hyprcoloc, TwoSampleMR, MR-PRESSO, popkin, SAIGE, PWCoCo and GEMMA no other port was found.
+**Superseded by a wider search on the same day:** [competing-tools.md](../competing-tools.md) adds prusie (susieR), fastMR (TwoSampleMR, in C++), JanusX (mixed models as in GEMMA) and empiROAR (a relationship matrix in SAIGE's format, LD clumping). For GCTA-COJO, hyprcoloc, popkin and PWCoCo still no port by others was found.
 
 **Do not write that a project is AI-written unless it says so itself.** A co-author line in a commit shows that a tool was used, not how much of the work it did.
 

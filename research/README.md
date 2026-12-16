@@ -3,6 +3,7 @@
 | Note | What it answers | State | Last change |
 |---|---|---|---|
 | [related-papers.md](related-papers.md) | What has been published, and what can ours add? Overview of all notes in `papers/` | not checked by a person ([issue 102](https://github.com/fast-genetics/skills/issues/102)) | 2026-12-16 |
+| [competing-tools.md](competing-tools.md) | Who else offers fast versions of our originals, who goes into the benchmarks, and what "most comprehensive" can rest on | not checked by a person ([issue 99](https://github.com/fast-genetics/skills/issues/99), [issue 103](https://github.com/fast-genetics/skills/issues/103)) | 2026-12-16 |
 | [comparing-models.md](comparing-models.md) | How are AI models compared fairly on a task, with tokens, cost and time? | not checked by a person | 2026-12-16 |
 | [publishing-rules.md](publishing-rules.md) | What do bioRxiv and *Bioinformatics* ask for? | not checked by a person | 2026-12-16 |
 
