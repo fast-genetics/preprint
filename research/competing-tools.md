@@ -88,13 +88,31 @@ How well the sources support this:
   originals. They are the real comparison.
 
 What a reviewer can still ask:
-- **"Why these tools?"** The paper needs a stated rule and a number per original, such as citations.
-  hyprcoloc, popkin and PWCoCo are used much less than PLINK or GCTA, so "very widely used" may not fit
-  all eleven. The numbers have not been collected.
+- **"Why these tools?"** The citation counts below answer it. "Widely used" is supported for the
+  set. PWCoCo is the one to word with care: its own preprint has 45 citations.
 - **"Why not REGENIE, BOLT-LMM, METAL or MAGMA?"** They are widely used single tools that we do not have.
   "The most comprehensive collection we know of" is safe; "comprehensive" alone is not.
 - **"Thoroughly evaluated"** needs the hidden tests for the seven tools that lack them
   ([issue 104](https://github.com/fast-genetics/skills/issues/104)).
+
+**Citations of the originals** (OpenAlex, 16 December 2026; found by title; Google Scholar usually counts
+more; look them up again before posting):
+
+| Original | Paper | Citations |
+|---|---|---|
+| PLINK 1.9 and 2 | Chang 2015 | 13,365 |
+| MR-PRESSO | Verbanck 2018 | 8,642 |
+| TwoSampleMR | Hemani 2018 | 8,261 |
+| GCTA | Yang 2011 | 8,120 |
+| LDSC | Bulik-Sullivan 2015 | 5,706 |
+| coloc | Giambartolomei 2014 | 4,443 |
+| GEMMA | Zhou 2012 | 3,767 |
+| GCTA-COJO | Yang 2012 | 1,788 |
+| SAIGE | Zhou 2018 | 1,452 |
+| susieR | Wang 2020; Zou 2022 for summary statistics | 1,283; 494 |
+| HyPrColoc | Foley 2021 | 605 |
+| popkin | Ochoa 2021 | 100 |
+| PWCoCo | Robinson 2022, preprint; Zheng 2020, which our README cites with it | 45; 836, most of them probably not for the tool |
 
 A proposal for the wording, for people to decide in issue 103:
 
