@@ -1,0 +1,37 @@
+---
+title: "fast-genetics (working title)"
+---
+
+<!--
+Outline and main claim: https://github.com/fast-genetics/skills/issues/103
+The headings below are placeholders until the outline is agreed.
+Length: about three journal pages. Two figures:
+  1. overview: what fast-genetics is and how a port is made and checked
+  2. gains: computing time and memory of each port next to its original
+-->
+
+*Draft. No text has been written yet.*
+
+## Summary
+
+## Introduction
+
+## Methods
+
+## Results
+
+## Discussion
+
+## Availability
+
+## Use of AI
+
+<!--
+bioRxiv asks that the use of AI is described in the manuscript: for the code and for the text.
+See research/publishing-rules.md
+-->
+
+## References
+
+::: {#refs}
+:::

@@ -1,0 +1,15 @@
+project:
+  type: default
+  output-dir: _build
+  render:
+    - paper.qmd
+    - supplement.qmd
+
+bibliography: references.bib
+lang: en-GB
+citeproc: true
+
+format:
+  typst:
+    papersize: a4
+  docx: default

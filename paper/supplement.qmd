@@ -1,0 +1,17 @@
+---
+title: "fast-genetics: supplement (working title)"
+---
+
+<!--
+The main text is short, so the full methods, all benchmarks and the validation of each tool go
+here. The headings are placeholders until the outline is agreed:
+https://github.com/fast-genetics/skills/issues/103
+-->
+
+*Draft. No text has been written yet.*
+
+## Detailed methods
+
+## Benchmarks
+
+## Validation of each tool

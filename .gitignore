@@ -1,0 +1,10 @@
+# built output
+paper/_build/
+paper/.quarto/
+**/*.quarto_ipynb
+*_files/
+# papers are linked, not stored
+research/**/*.pdf
+.DS_Store
+__pycache__/
+.Rhistory
