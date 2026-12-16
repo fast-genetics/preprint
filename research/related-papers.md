@@ -59,8 +59,9 @@ For the introduction, to be decided in [issue 103](https://github.com/fast-genet
 4. Some ports show agreement, each for one tool and in its own way (vep-rs, flashlocus, treewas-rs).
 5. We apply one method to eleven tools, and show for each how far the results are identical.
 
-A maintainer decided on 16 December 2026 to present fast-genetics as the most comprehensive set. What
-that can rest on is in [competing-tools](competing-tools.md).
+A maintainer decided on 16 December 2026 to present fast-genetics as the most comprehensive collection
+of ports of individual, widely used tools, unlike toolkits for a whole workflow. How well the sources
+support that is in [competing-tools](competing-tools.md).
 
 Wording that the sources support: "a whole set of statistical-genetics tools", "one method",
 "identical in exact mode for every case compared". Wording they do not support: "first",

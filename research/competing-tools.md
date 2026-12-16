@@ -15,8 +15,9 @@ competitors are and what that second claim can rest on.
    hyprcoloc, popkin and PWCoCo.
 2. **The strongest single competitor is prusie** (SuSiE): 200 GWAS regions and 14,157 genes against
    susieR 0.16.6, on one thread, with public scripts.
-3. **Three projects are collections, like ours:** empiROAR, popmix and JanusX. "The most
-   comprehensive" has to be worded so that it is true next to them.
+3. **Three projects are collections, but of another kind:** empiROAR, popmix and JanusX are
+   toolkits that a user moves a whole analysis to. fast-genetics keeps the single tools that
+   people already use, and makes each one faster.
 4. **No collection found covers our field:** the steps after a GWAS (fine-mapping, conditional
    analysis, colocalisation, Mendelian randomisation, genetic correlation).
 
@@ -35,10 +36,10 @@ competitors are and what that second claim can rest on.
 | | [gsem](https://github.com/PoHsuanLai/gsem) 0.2.0 | Rust, R, Python | A port of GenomicSEM with its own LDSC step, 6x faster than the one in GenomicSEM; checked within a tolerance | Optional: its original is another tool |
 | mr_fast | [fastMR](https://github.com/gushamilton/fastMR) 0.1.4 | **C++**, R | 20 to 227x faster than TwoSampleMR 0.7.9; estimates agree within 1e-10; results that rest on random draws differ (p-values by up to 0.27), because it draws its own random numbers | **Include** |
 | | [biox](https://github.com/biox-dev/biox-rs), [duckdb-ml](https://github.com/alitrack/duckdb-ml), empiROAR `mr` | Rust | duckdb-ml says it is validated against TwoSampleMR and marks its MR-PRESSO as only similar; no comparison seen for biox; empiROAR calls its own experimental | Leave out |
-| saige_fast | [empiROAR](https://github.com/empirico-oss/empiROAR) `grm` | Rust, Python | Writes SAIGE's format, but says that the values "need not match" SAIGE's | Include for the sparse matrix, with a check of how far the values differ |
-| plink_fast | empiROAR `ld`, `ld-prune`, `ld-clump` | Rust, Python | LD pruning 51x and windowed LD 4.6x faster than PLINK 2 | Include |
+| saige_fast | [empiROAR](https://github.com/empirico-oss/empiROAR) `grm` | Rust, Python | Writes SAIGE's format, but says that the values "need not match" SAIGE's | Supplement, with a check of how far the values differ |
+| plink_fast | empiROAR `ld`, `ld-prune`, `ld-clump` | Rust, Python | LD pruning 51x and windowed LD 4.6x faster than PLINK 2 | Supplement |
 | | PLINK 2 itself | C++ | Its own `--clump` and LD commands | Include: the obvious question of a reviewer |
-| gemma_fast | [JanusX](https://github.com/FJingxian/JanusX) `lmm` | Rust, Python | Up to 19x faster than GEMMA (abstract of its paper); "high concordance" | **Include** |
+| gemma_fast | [JanusX](https://github.com/FJingxian/JanusX) `lmm` | Rust, Python | Up to 19x faster than GEMMA (abstract of its paper); "high concordance" | Supplement |
 | cojo_fast, hyprcoloc_fast, pwcoco_fast | None found | | | |
 | popkin_fast | No port by others. The authors' own C++ popkin-suite exists | C++ | Already compared in our README | Keep |
 
@@ -59,7 +60,7 @@ The paper should show such results and say what identity costs.
 |---|---|---|---|---|
 | Field | Steps after a GWAS, relatedness, mixed models | Running GWAS in biobanks | Population genetics, ancient DNA | GWAS and breeding |
 | Originals it stands in for | 12 (PLINK counted once) | PLINK, KING, REGENIE, METAL in its own table | 8, in its own list | GEMMA and rMVP are named in its abstract |
-| Form | One program per original, same commands and files | One toolkit with its own file format | One library and program | One toolkit |
+| Form | One program per original, used in its place. Command-line tools keep their commands; several R packages can be replaced from within R | One toolkit with its own file format | One library and program with its own commands | One toolkit with its own commands |
 | Agreement with the originals | Identical bits or bytes in exact mode | "highly concordant" with REGENIE; SAIGE values need not match | Stated tolerances, 1e-4 to 1e-12, per analysis | "high concordance" |
 | Errors of the originals | Listed; corrected by default, repeated in exact mode | Not seen | Listed (18); corrected by default, repeated with `--compat` | Not seen |
 | Tests by a second model that the author did not see | 4 of 11 tools | Not seen | Not seen | Not seen |
@@ -70,24 +71,39 @@ The paper should show such results and say what identity costs.
 numbered list of the errors, and can switch each correction off. It does this for eight originals.
 So "one method across a whole set of tools" is **not** ours alone, as earlier notes here said.
 
-## What "most comprehensive" can rest on
+## What "most comprehensive" means here
 
-- **Supported by this search:** the most comprehensive set of fast versions of established
-  statistical-genetics tools that reproduce the original's output exactly. The word "exactly" carries
-  the claim. No other collection found claims identical output for all its parts.
-- **Also supported:** the only collection found for the steps after a GWAS.
-- **Not supported:** "the most comprehensive toolkit for statistical genetics". empiROAR runs whole
-  GWAS pipelines, which we do not, and has been applied to 4,189 traits in All of Us.
-- **Risky:** "one-stop shop". It invites the question why there is no GWAS step for a whole biobank,
-  no REGENIE, no imputation and no polygenic scores.
+**Decided by a maintainer on 16 December 2026:** the collections above fill another niche. They are
+fast workflows from start to end. fast-genetics takes individual tools that are already very widely
+used and ports only these. "Comprehensive" means how many such tools are covered, not how many steps of an
+analysis.
+
+How well the sources support this:
+- **empiROAR and JanusX:** clearly another niche. empiROAR needs the genotypes in its own format, and
+  its relationship matrix need not match SAIGE's.
+- **popmix:** partly. It also is one program with its own commands, but it checks itself against eight
+  originals and can repeat their errors. It covers population genetics, where only popkin_fast and
+  plink_fast come close. The paper should name it.
+- **Ports of single tools** (prusie, fastMR, ldsc-rs and others) are in our niche, each with one or two
+  originals. They are the real comparison.
+
+What a reviewer can still ask:
+- **"Why these tools?"** The paper needs a stated rule and a number per original, such as citations.
+  hyprcoloc, popkin and PWCoCo are used much less than PLINK or GCTA, so "very widely used" may not fit
+  all eleven. The numbers have not been collected.
+- **"Why not REGENIE, BOLT-LMM, METAL or MAGMA?"** They are widely used single tools that we do not have.
+  "The most comprehensive collection we know of" is safe; "comprehensive" alone is not.
 - **"Thoroughly evaluated"** needs the hidden tests for the seven tools that lack them
   ([issue 104](https://github.com/fast-genetics/skills/issues/104)).
 
-A proposal for the sentence, for people to decide in issue 103:
+A proposal for the wording, for people to decide in issue 103:
 
-> To our knowledge, fast-genetics is the most comprehensive collection of accelerated
-> statistical-genetics tools that reproduce the output of the originals exactly, each benchmarked and
-> evaluated in the same way.
+> Other projects offer fast workflows that replace a whole analysis. fast-genetics instead takes
+> individual, established tools and makes each one faster, with an exact mode that reproduces the
+> original's results. To our knowledge it is the most comprehensive collection of this kind.
+
+**For the benchmarks** this means: the ports of single tools belong next to ours in the main
+comparison. empiROAR and JanusX can go into the supplement.
 
 ## Ports outside our originals
 
