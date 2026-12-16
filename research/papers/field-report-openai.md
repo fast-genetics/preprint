@@ -532,8 +532,9 @@ exercise" (p. 37). Our answer is the two modes.
 only against this report. Points 4 and 5 are not ours alone: treewas-rs, a port written largely by
 Claude, has an exact mode that repeats the original's errors, a separate corrected mode, a numbered list
 of those errors, and R's random numbers rebuilt. See [newer-ports.md](newer-ports.md). Point 1 is shared
-in part with pySusie and open-king, which report identical output for one tool each. Points 2 and 3, the
-set and the hidden tests, were not found elsewhere. Point 3 holds for four of our eleven tools so far.
+in part with pySusie and open-king, which report identical output for one tool each. Point 2, a set with one method,
+exists in popmix for eight originals, within tolerances and not with identical output; see
+[competing-tools.md](../competing-tools.md). Point 3, the hidden tests, was not found elsewhere. Point 3 holds for four of our eleven tools so far.
 
 ### For the original authors, credit, licensing, fragmentation and long-term care
 

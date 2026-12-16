@@ -14,10 +14,11 @@ orchestrating agent checked that the pages were opened and tested main claims ag
 1. **We cannot claim to be first** at porting a tool with AI and showing that it matches.
    vep-rs did it for one large tool. Rust ports of susieR, coloc and LDSC by others exist, and
    some report identical or nearly identical results.
-2. **What we did not find elsewhere:** one method applied to a whole set of tools, and hidden tests
-   by a second model. Identical output, a separate mode with corrections, and a list of the
-   original's errors each exist already for single tools; [treewas-rs](papers/newer-ports.md) has
-   all three. What is ours is doing it for eleven tools in the same way.
+2. **What we did not find elsewhere:** identical output shown for a whole set of tools, and hidden
+   tests by a second model. Sets exist: popmix covers eight originals with one method, within
+   tolerances. Identical output, a separate mode with corrections, and a list of the original's
+   errors exist for single tools; [treewas-rs](papers/newer-ports.md) has all three.
+   See [competing-tools](competing-tools.md).
 3. **The hidden tests are the weak spot of that claim today.** Four of the eleven tools have them.
    The claim holds only once the other seven do ([issue 104](https://github.com/fast-genetics/skills/issues/104)).
 4. **Say how much was compared, next to every "identical".** fastVEP's first claim of full
@@ -34,7 +35,8 @@ orchestrating agent checked that the pages were opened and tested main claims ag
 | [vep-rs](papers/vep-rs.md) (preprint), [its repository](papers/vep-rs-docs.md) | A Rust port of Ensembl VEP agrees with it at population scale | 260.6 million records, five fields per row; all but 3,169 agree; differences sorted into documented classes | 8 pages and a 20-page supplement; 1 figure | Only one tool, no hidden tests, not every field, no independent review |
 | [fastVEP](papers/fastvep.md) (preprint), [its repository](papers/fastvep-docs.md) | A Rust version of VEP is 22 to 24 times faster and matches on all compared fields | 173 variants in the paper; later versions of the repository test far more and list 41 defects fixed | 23 pages; 5 figures, 10 tables | Shows why the size and the blind spots of a comparison must be stated |
 | [Field report](papers/field-report-openai.md) (OpenAI and others) | Coding agents are useful for scientific software; checking and long-term care are the open problems | Different for each of eight cases: statistical agreement, 99.8% on five fields, or identical bytes for one program changed in place | 55 pages; 12 figures, 9 tables | One common method over a set of tools |
-| [Other recent ports](papers/newer-ports.md) | Ports of susieR, coloc, LDSC, KING, treeWAS and FastQTL | From no comparison to identical bits | Repositories; no posted paper found | The same method across a set; hidden tests |
+| [Other recent ports](papers/newer-ports.md) | Ports of susieR, coloc, LDSC, KING, treeWAS and FastQTL | From no comparison to identical bits | Repositories | Identical output across a set; hidden tests |
+| [Competing tools and collections](competing-tools.md) | empiROAR, popmix and JanusX are whole collections; prusie and fastMR compete with single tools of ours | From "highly concordant" to stated tolerances | Two papers, the rest repositories | Identical output; the steps after a GWAS |
 | [ToolUniverse](papers/tooluniverse.md) (Nature Methods), [its code](papers/tooluniverse-code.md) | One platform gives AI agents 2,777 scientific tools | States that registration does not establish "algorithmic equivalence" | 3 pages, 803 words, 1 figure; supplement of about 13,500 words | Ports with proven results that such a platform could offer |
 | [rewrites.bio](papers/rewrites-bio.md) (website) | Principles for rewriting tools with AI | Asks for identical output, shown on real data | 17 printed pages | Ports that follow such rules and show it |
 | [The AI Rewrite Dilemma](papers/ai-rewrite-dilemma.md) (blog) | AI rewrites help the field, but maintainers may be uncomfortable and upkeep is unsolved | Not mentioned | About 400 words | Correctness |
@@ -57,6 +59,10 @@ For the introduction, to be decided in [issue 103](https://github.com/fast-genet
 4. Some ports show agreement, each for one tool and in its own way (vep-rs, flashlocus, treewas-rs).
 5. We apply one method to eleven tools, and show for each how far the results are identical.
 
+A maintainer decided on 16 December 2026 to present fast-genetics as the most comprehensive collection
+of ports of individual, widely used tools, unlike toolkits for a whole workflow. How well the sources
+support that is in [competing-tools](competing-tools.md).
+
 Wording that the sources support: "a whole set of statistical-genetics tools", "one method",
 "identical in exact mode for every case compared". Wording they do not support: "first",
 "unlike previous ports", "proves".
@@ -65,17 +71,17 @@ Wording that the sources support: "a whole set of statistical-genetics tools", "
 
 | Tool | Main points from the reading |
 |---|---|
-| susie_fast | flashlocus ports the same susieR version and pySusie a newer one. Needs a hidden-test review. ToolUniverse has no SuSiE |
+| susie_fast | prusie is the strongest competitor (14,157 genes, susieR 0.16.6). flashlocus ports the same susieR version as ours and pySusie a newer one. Needs a hidden-test review. ToolUniverse has no SuSiE |
 | cojo_fast | No other port found. Needs a hidden-test review |
 | coloc_fast | flashlocus ports the same coloc version. ToolUniverse's own version uses other defaults, so its results can differ from coloc's. Needs a hidden-test review |
 | ldsc_fast | ldsc-rs and ldsR2 are other Rust ports. Needs a hidden-test review |
 | hyprcoloc_fast | No other port found. Needs a hidden-test review |
-| mr_fast | ToolUniverse's MR-Egger p-value uses another distribution than TwoSampleMR. The default mode holds four choices of method, which the text must name. Needs a hidden-test review |
+| mr_fast | fastMR (C++) is a competitor. ToolUniverse's MR-Egger p-value uses another distribution than TwoSampleMR. The default mode holds four choices of method, which the text must name. Needs a hidden-test review |
 | popkin_fast | No other port of popkin found; open-king is a neighbour for relatedness. Needs a hidden-test review |
-| saige_fast | The most reviewed tool; a review with a model of another maker found errors that earlier reviews had missed |
-| plink_fast | PLINK is the one original that the general papers name. Its failed first review is worth showing |
+| saige_fast | empiROAR computes the same kind of matrix with other values. The most reviewed tool; a review with a model of another maker found errors that earlier reviews had missed |
+| plink_fast | empiROAR and PLINK 2 itself are competitors. PLINK is the one original that the general papers name. Its failed first review is worth showing |
 | pwcoco_fast | Its default mode is another method than the original's, which the text must say. The README names no responsible person |
-| gemma_fast | No release yet. Its failed first review is worth showing |
+| gemma_fast | JanusX reports up to 19x over GEMMA. No release yet. Its failed first review is worth showing |
 
 ## What should change before the freeze
 
@@ -99,9 +105,9 @@ The reasons are in the notes named. People decide; nothing here has been done.
 
 ## Open questions for people
 
-1. Does the claim rest on the set and the method, rather than on being first? (issue 103)
-2. Are flashlocus, pySusie and ldsc-rs included in the benchmarks? (issues 99, 104)
-3. Do the authors of the originals get a note before the preprint is posted? Issue 59 plans one; issue 107 says no further contact is planned.
+1. **Answered on 16 December 2026:** the claim rests on being the most comprehensive set, not on being first. The exact sentence is open (issue 103).
+2. **Answered on 16 December 2026:** yes, the closest competitors go into the benchmarks. The list is in [competing-tools](competing-tools.md).
+3. **Not decided, leaning to no:** do the authors of the originals get a note before the preprint is posted? Issue 59 plans one; issue 107 says no further contact is planned.
 4. Our reports of errors were written by an AI model and state that no person checked them. rewrites.bio asks for checks by hand. Does the practice change, or does the paper state it?
 5. Do simulated genotypes serve only for time and memory, with identity shown on real data? rewrites.bio would not accept synthetic data as proof. (issue 100)
 
