@@ -1,0 +1,13 @@
+field	value
+rsid	rs58255304
+build	GRCh38
+chromosome	16
+position_vcf	4206754
+ref_vcf	TC
+alt_vcf	T
+ensembl_location	16:4206755-4206759
+ensembl_alleles_forward_strand	CCCCC/CCC/CCCC
+gene	SRL (ENSG00000185739), minus strand
+broken_allele	reference (TC): the extra base that shifts the frame of the long form
+intact_allele	alternate (T): the one-base deletion that restores the frame
+effects_reported_per_copy_of	the broken (reference) allele; flip the sign of a beta given for the alternate allele
