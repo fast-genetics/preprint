@@ -18,6 +18,11 @@ note says which study to take.
 
 ## What it comes down to
 
+**Decision (Nick Hirschmueller, 20 December 2026):** study A (Reales et al. 2026) is the main
+example. Only the part of it that fits a British LD reference is rerun: the European GWAS against
+the European expression data sets, about 72,000 tests with about 1,000 published colocalisations.
+The Japanese expression study and the non-European GWAS are left out.
+
 1. **Three studies are worth a rerun; people have to choose between them.** All three ran the usual
    `coloc` with stated settings, on public summary statistics, in mainly European data.
 
